@@ -2,5 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices"],
   "prHourlyLimit": 0,
-  "prConcurrentLimit": 20
+  "prConcurrentLimit": 20,
+  "packageRules": [
+    {
+      "description": "velnor-workflow owns these generated workflows; update their source configuration instead of the generated files.",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [
+        ".github/workflows/ci-main.yml",
+        ".github/workflows/ci-policy.yml",
+        ".github/workflows/ci-pr.yml",
+        ".github/workflows/ci-unit-gradle.yml",
+        ".github/workflows/maintenance.yml",
+        ".github/workflows/nightly.yml"
+      ],
+      "enabled": false
+    }
+  ]
 }
